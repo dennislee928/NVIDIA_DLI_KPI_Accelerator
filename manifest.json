@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "NVIDIA DLI KPI Accelerator",
-  "version": "1.3",
-  "description": "NVIDIA DLI / CrowdStrike University 課程自動化測試工具",
+  "version": "1.4",
+  "description": "NVIDIA DLI / CrowdStrike University 課程自動化測試工具；Pocket Prep 題目英翻簡中",
   "permissions": [
     "storage",
     "activeTab",
@@ -15,7 +15,9 @@
     "https://university.crowdstrike.com/*",
     "https://*.crowdstrike.com/*",
     "https://*.articulate.com/*",
-    "https://rise.articulate.com/*"
+    "https://rise.articulate.com/*",
+    "https://*.pocketprep.com/*",
+    "https://translate.googleapis.com/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -25,6 +27,11 @@
     "default_title": "Course Accelerator"
   },
   "content_scripts": [
+    {
+      "matches": ["https://*.pocketprep.com/*"],
+      "js": ["content-pocketprep.js"],
+      "run_at": "document_idle"
+    },
     {
       "matches": ["https://learn.nvidia.com/courses/course*"],
       "js": ["content.js"]

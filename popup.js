@@ -17,7 +17,22 @@ const noteCsu = document.getElementById('noteCsu');
 function detectTarget(url = '') {
   if (url.includes('university.crowdstrike.com')) return 'crowdstrike';
   if (url.includes('learn.nvidia.com/courses/course')) return 'dli';
+  if (/^https:\/\/([^/]+\.)?pocketprep\.com\//.test(url)) return 'pocketprep';
   return null;
+}
+
+async function initPocketPrep() {
+  titleText.textContent = 'Pocket Prep 翻譯';
+  statusBadge.classList.add('hidden');
+  document.getElementById('controlPanel').classList.add('hidden');
+  noteDli.classList.add('hidden');
+  document.getElementById('notePp').classList.remove('hidden');
+  document.getElementById('ppPanel').classList.remove('hidden');
+
+  const enabled = document.getElementById('ppEnabled');
+  const { ppLang } = await chrome.storage.local.get('ppLang');
+  enabled.checked = ppLang === 'zh';
+  enabled.addEventListener('change', () => chrome.storage.local.set({ ppLang: enabled.checked ? 'zh' : 'en' }));
 }
 
 function applyTargetTheme(target) {
@@ -104,6 +119,7 @@ async function init() {
   currentTabId = tab.id;
 
   const target = detectTarget(tab.url || '');
+  if (target === 'pocketprep') return initPocketPrep();
   applyTargetTheme(target);
 
   if (!target) {

@@ -1,3 +1,5 @@
+importScripts('pocketprep-translate.js');
+
 // 將 CSU 指令廣播到分頁內所有 frame（含 Articulate Rise iframe）
 async function broadcastToAllFrames(tabId, message) {
   let frames = [];

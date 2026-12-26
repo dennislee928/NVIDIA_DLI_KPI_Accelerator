@@ -41,6 +41,7 @@
 
     .note { font-size: 11px; color: #888; line-height: 1.4; border-top: 1px solid #333; margin-top: 15px; padding-top: 10px; }
     .footer { margin-top: 10px; font-size: 10px; text-align: right; color: #555; }
+    #ppPanel { margin: 15px 0; font-size: 12px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -50,9 +51,13 @@
     <span id="statusBadge" class="status-badge">Ready</span>
   </h3>
 
-  <div class="control-panel">
+  <div id="controlPanel" class="control-panel">
     <button id="startBtn" class="dli">開始自動化流程</button>
     <button id="stopBtn">停止流程</button>
+  </div>
+
+  <div id="ppPanel" class="hidden">
+    <label><input id="ppEnabled" type="checkbox"> 顯示簡體中文</label>
   </div>
 
   <div id="progressContainer" class="progress-container">
@@ -77,7 +82,12 @@
     * 滾到底 → 等 1 秒 → 點 Continue（continue-btn）→ 等 1 秒。<br>
     * 重複直到找不到 Continue 按鈕為止。
   </div>
-  <div class="footer">v1.3 | Security Research Tool</div>
+  <div id="notePp" class="note hidden">
+    * 題目文字會傳送給 Google 翻譯，不需 API key。<br>
+    * 機器翻譯可能有誤，考題語義請對照英文。<br>
+    * 頁面右下角按鈕可隨時切換中文／English。
+  </div>
+  <div class="footer">v1.4 | Security Research Tool</div>
 
   <script src="popup.js"></script>
 </body>
